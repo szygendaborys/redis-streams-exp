@@ -1,6 +1,6 @@
-import { CONSUMER_PREFIX, WORKER_TWO_GROUP, STREAM } from "../shared/constants.js";
-import { redisClient } from "../shared/redis.js";
-import { delay } from "../shared/common.js";
+import { CONSUMER_PREFIX, WORKER_TWO_GROUP, STREAM } from "./shared/constants.js";
+import { redisClient } from "./shared/redis.js";
+import { delay } from "./shared/common.js";
 
 const CONSUMER = `${CONSUMER_PREFIX}-${WORKER_TWO_GROUP}-${process.pid}`;
 

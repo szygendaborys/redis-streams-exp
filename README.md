@@ -15,7 +15,6 @@ Two separate (unrelated) worker groups that can work in parallel
 ```
 Enqueues a number of jobs. Each worker group will process them at most once, you can spin up multiple workers if you want to improve the processing speed.
 
-
 ```
 ./lag.sh
 ```
@@ -24,12 +23,10 @@ Monitors the processing lag. You can see what workers are active, and what worke
 ## How to bootstrap the project?
 
 ```
+> # 1. start the system
 > docker compose up -d
-> # 1. start the api
-> node ./server/index.js
-> # 2. start workers (you can run these multiple times to improve processing speed)
-> node ./worker-one/index.js
-> node ./worker-two/index.js 
+> # 2. (optional) scale up the worker
+> docker compose up -d --scale worker-one=5
 > # 3. Enqueue jobs
 > ./enqueue.sh 500
 > # 4. Monitor lag

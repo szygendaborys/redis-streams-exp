@@ -1,7 +1,7 @@
 import express from "express";
 import { randomUUID } from "crypto";
-import { STREAM, WORKER_ONE_GROUP, WORKER_TWO_GROUP } from "../shared/constants.js";
-import { redisClient } from "../shared/redis.js";
+import { STREAM, WORKER_ONE_GROUP, WORKER_TWO_GROUP } from "./shared/constants.js";
+import { redisClient } from "./shared/redis.js";
 
 const app = express();
 app.use(express.json());

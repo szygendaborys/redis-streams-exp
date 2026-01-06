@@ -1,5 +1,6 @@
 FROM node:24-alpine
 WORKDIR /app
-RUN npm install --prefix /app_root
+COPY package.json ./ 
+RUN npm install
 COPY . .
 CMD ["node", "index.js"]
