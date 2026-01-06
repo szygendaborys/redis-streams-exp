@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  server:
+    build:
+      context: ./server
+    volumes:
+      - ./server:/app
+      - ./shared:/app/shared
+      # to access package.json if needed
+      - ./:/app_root  
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - redis
+    ports:
+      - "3000:3000"
+
+  # worker-one:
+  #   build:
+  #     context: ./worker-one
+  #   volumes:
+  #     - ./worker-one:/app
+  #     - ./shared:/app/shared
+  #     - ./:/app_root  
+  #   environment:
+  #     - NODE_ENV=development
+  #   depends_on:
+  #     - redis
+
+  # worker-two:
+  #   build:
+  #     context: ./worker-two
+  #   volumes:
+  #     - ./worker-two:/app
+  #     - ./shared:/app/shared
+  #     - ./:/app_root   
+  #   environment:
+  #     - NODE_ENV=development
+  #   depends_on:
+  #     - redis
